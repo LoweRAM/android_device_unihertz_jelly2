@@ -1,0 +1,42 @@
+on init
+    setprop sys.usb.ffs.aio_compat 1
+    setprop sys.usb.controller musb-hdrc
+    setprop sys.usb.configfs 1
+    
+    # Custom overrides that need to happen right on boot
+    # Override vendor fstab
+    # We only need it to be overridden before things are mounted
+    mount none /system/etc/fstab.mt6771 /vendor/etc/fstab.mt6771 bind
+
+on early-fs
+    stop vendor.keymaster-4-0-trustkernel
+    start soft_keymaster
+
+on property:init.svc.vendor.keymaster-4-0-trustkernel=running
+    stop vendor.keymaster-4-0-trustkernel
+
+service soft_keymaster /system_ext/bin/hw/android.hardware.keymaster@4.0-service.soft
+    interface android.hardware.keymaster@4.0::IKeymasterDevice default
+    class early_hal
+    user system
+    group system drmrpc
+    seclabel u:r:hal_keymaster_default:s0
+
+on post-fs-data
+    write /sys/class/udc/musb-hdrc/device/cmode 1
+    setprop sys.usb.controller musb-hdrc
+    setprop persist.sys.usb.config adb
+
+on boot
+    write /sys/class/udc/musb-hdrc/device/cmode 1
+    setprop sys.usb.controller musb-hdrc
+    setprop persist.sys.usb.config adb
+    setprop sys.usb.config adb
+    start adbd
+
+on post-fs
+    # Unmount the overridden fstab because the SELinux label is incorrect
+    # and some MTK daemons can crash because of that
+    # (at post-fs, the fstab has already been used to mount the partitions,
+    #  so it is fine to just revert back)
+    umount /vendor/etc/fstab.mt6771
