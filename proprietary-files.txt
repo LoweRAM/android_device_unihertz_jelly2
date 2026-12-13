@@ -88,7 +88,6 @@ lib64/libsysenv_system.so
 
 bin/loghidlsysservice
 bin/AudioSetParam
-bin/lbs_dbg
 bin/lcdc_screen_cap
 bin/memtester
 # MISSING_IN_A11: bin/met-cmd
@@ -116,8 +115,6 @@ bin/modemdbfilter_client
 etc/init/modemdbfilter_client.rc
 # MISSING_IN_A11: lib64/vendor.mediatek.hardware.modemdbfilter@1.0.so
 
-bin/netdiag
-etc/init/netdiag.rc
 # MISSING_IN_A11: lib64/libpcap_bak.so
 
 bin/boot_logo_updater
