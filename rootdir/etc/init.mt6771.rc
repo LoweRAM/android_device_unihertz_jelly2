@@ -15,6 +15,9 @@ on early-fs
 on property:init.svc.vendor.keymaster-4-0-trustkernel=running
     stop vendor.keymaster-4-0-trustkernel
 
+on property:ro.product.model=Jelly2_JP && property:init.svc.vendor.nfc_hal_service=running
+    stop vendor.nfc_hal_service
+
 service soft_keymaster /system_ext/bin/hw/android.hardware.keymaster@4.0-service.soft
     interface android.hardware.keymaster@4.0::IKeymasterDevice default
     class early_hal
