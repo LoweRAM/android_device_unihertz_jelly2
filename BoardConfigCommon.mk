@@ -90,6 +90,8 @@ BOARD_ROOT_EXTRA_FOLDERS += metadata
 
 # Recovery
 BOARD_INCLUDE_RECOVERY_DTBO := true
+
+TARGET_INIT_VENDOR_LIB := //device/Unihertz/Jelly2/init:libinit_jelly2
 BOARD_USES_RECOVERY_AS_BOOT := false
 TARGET_NO_RECOVERY := false
 TARGET_RECOVERY_FSTAB := $(DEVICE_COMMON_PATH)/rootdir/etc/fstab.mt6771
