@@ -8,6 +8,12 @@ on init
     # We only need it to be overridden before things are mounted
     mount none /system/etc/fstab.mt6771 /vendor/etc/fstab.mt6771 bind
 
+    # Replace the stock prebuilt wlan_drv_gen3.ko and wmt_chrdev_wifi.ko with
+    # the open-source ones built from kernel_4_14. The vendor init scripts
+    # insmod these paths, so bind-mounting over them needs no ordering tricks.
+    mount none /system/lib/modules/wmt_chrdev_wifi.ko /vendor/lib/modules/wmt_chrdev_wifi.ko bind
+    mount none /system/lib/modules/wlan_drv_gen3.ko /vendor/lib/modules/wlan_drv_gen3.ko bind
+
 on early-fs
     stop vendor.keymaster-4-0-trustkernel
     start soft_keymaster
