@@ -9,10 +9,11 @@ on init
     mount none /system/etc/fstab.mt6771 /vendor/etc/fstab.mt6771 bind
 
     # Replace the stock prebuilt wlan_drv_gen3.ko, wmt_chrdev_wifi.ko,
-    # bt_drv.ko, and gps_drv.ko with the open-source ones built from
-    # kernel/Unihertz/Jelly2. The vendor init scripts insmod these paths,
-    # so bind-mounting over them needs no ordering tricks.
+    # bt_drv.ko, gps_drv.ko, and fmradio_drv.ko with the open-source ones
+    # built from kernel/Unihertz/Jelly2. The vendor init scripts insmod
+    # these paths, so bind-mounting over them needs no ordering tricks.
     mount none /system/lib/modules/bt_drv.ko /vendor/lib/modules/bt_drv.ko bind
+    mount none /system/lib/modules/fmradio_drv.ko /vendor/lib/modules/fmradio_drv.ko bind
     mount none /system/lib/modules/gps_drv.ko /vendor/lib/modules/gps_drv.ko bind
     mount none /system/lib/modules/wmt_chrdev_wifi.ko /vendor/lib/modules/wmt_chrdev_wifi.ko bind
     mount none /system/lib/modules/wlan_drv_gen3.ko /vendor/lib/modules/wlan_drv_gen3.ko bind
@@ -45,6 +46,14 @@ on boot
     setprop persist.sys.usb.config adb
     setprop sys.usb.config adb
     start adbd
+    # Allow FMRadio (running as platform_app) to open /dev/fm; SELinux still
+    # restricts fm_device access to authorized domains.
+    chmod 0666 /dev/fm
+
+on property:sys.boot_completed=1
+    # Re-apply after wmt_loader / init.fmradio_drv.rc insmod and ueventd finish
+    # creating /dev/fm (which defaults to 0660 media:media).
+    chmod 0666 /dev/fm
 
 on post-fs
     # Unmount the overridden fstab because the SELinux label is incorrect

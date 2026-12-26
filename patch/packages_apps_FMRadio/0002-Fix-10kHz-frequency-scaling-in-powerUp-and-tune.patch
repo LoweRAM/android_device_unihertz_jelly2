@@ -1,0 +1,44 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Lowe on RAM <gh-agents@lengau.net>
+Date: Thu, 26 Dec 2026 07:12:00 -0500
+Subject: [PATCH] Fix 10 kHz frequency scaling in powerUp and tune
+
+libfmcust.so and seek() operate in 10 kHz units (8750..10800), while
+powerUp() and tune() multiplied by 10 instead of 100. Use lroundf to
+avoid float truncation on Japan/50 kHz frequencies.
+---
+ jni/fmr/libfm_jni.cpp | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/jni/fmr/libfm_jni.cpp b/jni/fmr/libfm_jni.cpp
+index 8e759e5..6d28e2b 100644
+--- a/jni/fmr/libfm_jni.cpp
++++ b/jni/fmr/libfm_jni.cpp
+@@ -14,6 +14,7 @@
+  * limitations under the License.
+  */
+ 
++#include <math.h>
+ #include <jni.h>
+ #include "fmr.h"
+ 
+@@ -51,7 +52,7 @@ jboolean powerUp(JNIEnv *env __unused, jobject thiz __unused, jfloat freq)
+     int tmp_freq;
+ 
+     LOGI("%s, [freq=%d]\n", __func__, (int)freq);
+-    tmp_freq = (int)(freq * 10);        //Eg, 87.5 * 10 --> 875
++    tmp_freq = (int)lroundf(freq * 100.0f); //Eg, 87.5 * 100 --> 8750
+     ret = FMR_pwr_up(g_idx, tmp_freq);
+ 
+     LOGD("%s, [ret=%d]\n", __func__, ret);
+@@ -73,7 +74,7 @@ jboolean tune(JNIEnv *env __unused, jobject thiz __unused, jfloat freq)
+     int ret = 0;
+     int tmp_freq;
+ 
+-    tmp_freq = (int)(freq * 10);        //Eg, 87.5 * 10 --> 875
++    tmp_freq = (int)lroundf(freq * 100.0f); //Eg, 87.5 * 100 --> 8750
+     ret = FMR_tune(g_idx, tmp_freq);
+ 
+     LOGD("%s, [ret=%d]\n", __func__, ret);
+-- 
+2.43.0
