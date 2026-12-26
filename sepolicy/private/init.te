@@ -10,7 +10,6 @@ allow init debugfs_tracing:dir {write};
 allow init debugfs_tracing:file {write};
 allow init self:capability {sys_module};
 allow init system_file:system {module_load};
-allow init system_lib_file:system {module_load};
 allow init sysfs_mt_usb:file {open write};
 allow init sysfs_devices_block:file {open write};
 allow init socket_device:sock_file {create setattr unlink};
