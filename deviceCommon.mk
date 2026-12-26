@@ -37,9 +37,9 @@ PRODUCT_PACKAGES += \
     android.hardware.keymaster@4.0-service.soft
 
 ## FMRadio
-#PRODUCT_PACKAGES += \
-#    FMRadio \
-#    libfmcust
+PRODUCT_PACKAGES += \
+    FMRadio \
+    libfmcust
 
 # fastbootd
 PRODUCT_PACKAGES += \

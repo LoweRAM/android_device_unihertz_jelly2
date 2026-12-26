@@ -1,0 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Lowe on RAM <gh-agents@lengau.net>
+Date: Thu, 26 Dec 2026 07:12:00 -0500
+Subject: [PATCH] Run FMRadio as platform_app instead of system_app
+
+Stock vendor_sepolicy.cil allows platform_app to access fm_device (/dev/fm),
+whereas system_app is denied by SELinux.
+---
+ AndroidManifest.xml | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/AndroidManifest.xml b/AndroidManifest.xml
+index 5fef79d..e2eb936 100644
+--- a/AndroidManifest.xml
++++ b/AndroidManifest.xml
+@@ -17,7 +17,6 @@
+ 
+ <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+     package="com.android.fmradio"
+-    android:sharedUserId="android.uid.system"
+     android:versionCode="2"
+     android:versionName="2.0" >
+ 
+-- 
+2.43.0
