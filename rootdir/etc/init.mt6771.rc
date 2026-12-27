@@ -20,6 +20,11 @@ on init
     mount none /system/lib/modules/wmt_chrdev_wifi.ko /vendor/lib/modules/wmt_chrdev_wifi.ko bind
     mount none /system/lib/modules/wmt_drv.ko /vendor/lib/modules/wmt_drv.ko bind
 
+    # Disable the optional proprietary fpsgo.ko gaming frame-rate booster.
+    # Bind-mounting the empty modules.devname file (already system_lib_file)
+    # makes vendor_init's insmod fail harmlessly with no extra SELinux rules.
+    mount none /system/lib/modules/modules.devname /vendor/lib/modules/fpsgo.ko bind
+
 on early-fs
     stop vendor.keymaster-4-0-trustkernel
     start soft_keymaster
